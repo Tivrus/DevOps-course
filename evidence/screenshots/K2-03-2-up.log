@@ -1,0 +1,10 @@
+$ docker compose -f compose.student.yaml config --quiet && echo 'config OK'
+config OK
+$ docker compose -f compose.student.yaml up -d --wait 2>&1 | tail -4
+ Container devops-course-web-1 Waiting 
+ Container devops-course-api-1 Waiting 
+ Container devops-course-api-1 Healthy 
+ Container devops-course-web-1 Healthy 
+$ docker compose -f compose.student.yaml ps --format '{{.Name}}  {{.Image}}  {{.Status}}  {{.Ports}}'
+devops-course-api-1  devops-student:v1  Up 8 seconds (healthy)  8000/tcp
+devops-course-web-1  devops-student:v1  Up 4 seconds (healthy)  127.0.0.1:8080->8000/tcp

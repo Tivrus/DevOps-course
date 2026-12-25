@@ -1,0 +1,11 @@
+$ docker pull localhost:5000/workshop:v1
+v1: Pulling from workshop
+Digest: sha256:b27a7e221d21c2360ca2ec5cb63f5ae935507a10ca7993eec3401a53fcf5a872
+Status: Image is up to date for localhost:5000/workshop:v1
+localhost:5000/workshop:v1
+$ docker image inspect localhost:5000/workshop:v1 --format 'RepoTags={{json .RepoTags}}
+RepoDigests={{json .RepoDigests}}
+Label={{index .Config.Labels "course.student"}}'
+RepoTags=["devops-student:v1","localhost:5000/workshop:v1"]
+RepoDigests=["devops-student@sha256:b27a7e221d21c2360ca2ec5cb63f5ae935507a10ca7993eec3401a53fcf5a872","localhost:5000/workshop@sha256:b27a7e221d21c2360ca2ec5cb63f5ae935507a10ca7993eec3401a53fcf5a872"]
+Label=31052008
