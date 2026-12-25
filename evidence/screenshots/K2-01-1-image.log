@@ -1,0 +1,15 @@
+$ docker image inspect devops-course:base --format 'Id={{.Id}}
+Os={{.Os}}/{{.Architecture}}  Size={{.Size}}  Layers={{len .RootFS.Layers}}
+WorkingDir={{.Config.WorkingDir}}  User={{.Config.User}}
+Cmd={{json .Config.Cmd}}  ExposedPorts={{json .Config.ExposedPorts}}'
+Id=sha256:afc5aff087467e63e4140fdd2d8e6049d86194a1568adaf60c8d278a5529ff5a
+Os=linux/amd64  Size=44215818  Layers=7
+WorkingDir=/app  User=10001:10001
+Cmd=["python","app.py"]  ExposedPorts={"8000/tcp":{}}
+$ docker compose ps
+NAME                  IMAGE                COMMAND           SERVICE   CREATED          STATUS                    PORTS
+devops-course-api-1   devops-course:base   "python app.py"   api       30 seconds ago   Up 29 seconds (healthy)   8000/tcp
+devops-course-web-1   devops-course:base   "python app.py"   web       30 seconds ago   Up 24 seconds (healthy)   127.0.0.1:8080->8000/tcp
+$ docker ps --filter ancestor=devops-course:base --format '{{.Names}}  {{.Image}}  {{.Status}}'
+devops-course-web-1  devops-course:base  Up 25 seconds (healthy)
+devops-course-api-1  devops-course:base  Up 29 seconds (healthy)
