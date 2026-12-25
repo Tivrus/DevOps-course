@@ -1,0 +1,12 @@
+$ git diff d28be0c 262dd85 -- .github/workflows/student-ci.yml | tail -5
+       - run: python --version
+-      # K3-03: add the command which actually runs tests/test_app.py.
++      - name: Run tests
++        run: python -m unittest discover -s tests -p test_app.py -v
+   # K3-04: add a separate build job, needs: test, checkout and docker build.
+$ gh run view 51754987341 -R Tivrus/DevOps-course --json event,headSha,url,conclusion,jobs --jq '"event=\(.event) sha=\(.headSha) \(.conclusion)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=262dd859c0a544b7ae4e1aa2bfb94f1ae26d1db3 success
+https://github.com/Tivrus/DevOps-course/actions/runs/51754987341
+  test: success
+$ gh run view 51754987341 -R Tivrus/DevOps-course --log | grep -E 'Ran [0-9]+ tests|^OK' | cut -f3 | cut -c30- | head -8
+Ran 7 tests in 1.718s

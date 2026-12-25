@@ -1,0 +1,3 @@
+$ docker compose logs api | grep request_accepted
+api-1  | {"time": "2026-12-25T07:34:17.097218+00:00", "role": "api", "event": "request_accepted", "request_id": 1}
+api-1  | {"time": "2026-12-25T07:34:40.533849+00:00", "role": "api", "event": "request_accepted", "request_id": 2}

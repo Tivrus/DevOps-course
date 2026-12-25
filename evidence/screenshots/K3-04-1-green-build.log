@@ -1,0 +1,22 @@
+$ git show 7fb2b58:.github/workflows/student-ci.yml | tail -9
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build image
+        run: docker build -f lab/Dockerfile -t devops-student:${{ github.sha }} lab
+$ gh run view 51755060611 -R Tivrus/DevOps-course --json event,headSha,url,conclusion,jobs --jq '"event=\(.event) sha=\(.headSha) \(.conclusion)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=7fb2b58569d41a6d54f2620fdebf6efd32085160 success
+https://github.com/Tivrus/DevOps-course/actions/runs/51755060611
+  test: success
+  build: success
+$ gh run view 51755088694 -R Tivrus/DevOps-course --json event,headSha,url,conclusion,jobs --jq '"event=\(.event) sha=\(.headSha) \(.conclusion)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=8d5f629c16d7d40524a55d0cb73b3d8cd9a5104c success
+https://github.com/Tivrus/DevOps-course/actions/runs/51755088694
+  test: success
+  build: success
+$ gh run view 51755088694 -R Tivrus/DevOps-course --log | grep -E 'Run docker build' | cut -f3 | cut -c30- | head -8
+2Z ##[group]Run docker build -f lab/Dockerfile -t devops-student:8d5f629c16d7d40524a55d0cb73b3d8cd9a5104c lab

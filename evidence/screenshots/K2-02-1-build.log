@@ -1,0 +1,31 @@
+$ cat lab/Dockerfile
+FROM python:3.13-slim-bookworm
+
+LABEL course.student="31052008"
+
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+
+COPY app.py index.html ./
+
+RUN mkdir /data && chown 10001:10001 /data
+USER 10001:10001
+
+EXPOSE 8000
+CMD ["python", "app.py"]
+$ docker build -f lab/Dockerfile -t devops-student:v1 lab 2>&1 | tail -15
+ ---> f27e1c0e3536
+Step 7/9 : USER 10001:10001
+ ---> Running in c08179b73bf5
+ ---> Removed intermediate container c08179b73bf5
+ ---> 5eb7cafc2bc9
+Step 8/9 : EXPOSE 8000
+ ---> Running in a374032d4cbd
+ ---> Removed intermediate container a374032d4cbd
+ ---> c2b6c221fccd
+Step 9/9 : CMD ["python", "app.py"]
+ ---> Running in 1923059db588
+ ---> Removed intermediate container 1923059db588
+ ---> b27a7e221d21
+Successfully built b27a7e221d21
+Successfully tagged devops-student:v1

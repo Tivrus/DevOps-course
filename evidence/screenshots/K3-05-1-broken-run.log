@@ -1,0 +1,12 @@
+$ git show fbebfbe --oneline -U0 -- .github/workflows/student-ci.yml | tail -3
+@@ -30 +30 @@ jobs:
+-        run: docker build -f lab/Dockerfile -t devops-student:${{ github.sha }} lab
++        run: docker build -f lab/MissingDockerfile -t devops-student:${{ github.sha }} lab
+$ gh run view 51755137507 -R Tivrus/DevOps-course --json event,headSha,url,conclusion,jobs --jq '"event=\(.event) sha=\(.headSha) \(.conclusion)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=fbebfbe20e1ada3f64a4bf854dece9efe775017d failure
+https://github.com/Tivrus/DevOps-course/actions/runs/51755137507
+  test: success
+  build: failure
+$ gh run view 51755137507 -R Tivrus/DevOps-course --log-failed | grep -E 'ERROR|exit code' | cut -f3 | cut -c30- | head -8
+ERROR: failed to build: failed to solve: failed to read dockerfile: open MissingDockerfile: no such file or directory
+##[error]Process completed with exit code 1.

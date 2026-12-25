@@ -1,0 +1,8 @@
+$ sed -i 's|API_URL: http://api:8000|API_URL: http://api:9999|' compose.student.yaml
+$ grep -n API_URL compose.student.yaml
+20:      API_URL: http://api:9999
+$ docker compose -f compose.student.yaml up -d --wait web 2>&1 | tail -2
+ Container devops-course-api-1 Healthy 
+ Container devops-course-web-1 Healthy 
+$ curl -sS http://localhost:8080/api/requests
+{"error": "upstream_unavailable", "request_id": "004adcfb"}

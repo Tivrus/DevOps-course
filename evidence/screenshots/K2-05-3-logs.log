@@ -1,0 +1,4 @@
+$ docker compose -f compose.student.yaml logs web | tail -3
+web-1  | {"time": "2026-12-25T07:36:32.983914+00:00", "role": "web", "event": "upstream_unavailable", "request_id": "6c0693b4", "target": "http://api:9999", "error": "<urlopen error [Errno 111] Connection refused>"}
+web-1  | {"time": "2026-12-25T07:36:32.984081+00:00", "role": "web", "event": "http", "method": "POST", "path": "/api/requests", "detail": "\"POST /api/requests HTTP/1.1\" 503 -"}
+web-1  | {"time": "2026-12-25T07:36:33.881375+00:00", "role": "web", "event": "http", "method": "GET", "path": "/health", "detail": "\"GET /health HTTP/1.1\" 200 -"}

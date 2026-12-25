@@ -1,0 +1,5 @@
+$ gh run view 51754963558 -R Tivrus/DevOps-course --log | grep -E 'Image: |Syncing repository|Successfully set up CPython|Python 3\.1' | cut -f3 | cut -c30- | head -8
+Image: ubuntu-26.04
+Syncing repository: Tivrus/DevOps-course
+Successfully set up CPython (3.13.18)
+Python 3.13.18

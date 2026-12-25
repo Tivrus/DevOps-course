@@ -1,0 +1,8 @@
+$ sed -i 's|API_URL: http://api:9999|API_URL: http://api:8000|' compose.student.yaml
+$ grep -n API_URL compose.student.yaml
+20:      API_URL: http://api:8000
+$ docker compose -f compose.student.yaml up -d --wait web 2>&1 | tail -2
+ Container devops-course-api-1 Healthy 
+ Container devops-course-web-1 Healthy 
+$ curl -sS http://localhost:8080/api/requests
+{"requests": [{"id": 4, "kind": "screen", "created": "2026-12-25T07:36:05.659323+00:00"}, {"id": 3, "kind": "software", "created": "2026-12-25T07:35:46.350392+00:00"}, {"id": 2, "kind": "battery", "created": "2026-12-25T07:34:40.526874+00:00"}, {"id": 1, "kind": "screen", "created": "2026-12-25T07:34:17.085442+00:00"}], "total": 4, "instance": "12e73e3a1d8e"}

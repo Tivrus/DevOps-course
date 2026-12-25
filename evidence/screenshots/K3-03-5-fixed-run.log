@@ -1,0 +1,10 @@
+$ git show 334d4ed --oneline -U0 -- tests/test_app.py | tail -3
+@@ -94 +94 @@ class AppTests(unittest.TestCase):
+-        self.assertEqual(status, 201)
++        self.assertEqual(status, 200)
+$ gh run view 51755046541 -R Tivrus/DevOps-course --json event,headSha,url,conclusion,jobs --jq '"event=\(.event) sha=\(.headSha) \(.conclusion)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=334d4ed2a0b9650385dd0a6965a8a44d6a41b3d1 success
+https://github.com/Tivrus/DevOps-course/actions/runs/51755046541
+  test: success
+$ gh run view 51755046541 -R Tivrus/DevOps-course --log | grep -E 'Ran [0-9]+ tests|^OK' | cut -f3 | cut -c30- | head -8
+Ran 7 tests in 0.989s

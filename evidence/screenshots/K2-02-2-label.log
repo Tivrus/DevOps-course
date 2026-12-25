@@ -1,0 +1,2 @@
+$ docker image inspect devops-student:v1 --format 'course.student={{index .Config.Labels "course.student"}}  User={{.Config.User}}  Cmd={{json .Config.Cmd}}'
+course.student=31052008  User=10001:10001  Cmd=["python","app.py"]

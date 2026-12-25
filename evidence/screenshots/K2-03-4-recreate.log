@@ -1,0 +1,10 @@
+$ docker compose -f compose.student.yaml ps api --format '{{.ID}} {{.Status}}'
+5995c85cb5a8 Up 12 seconds (healthy)
+$ docker compose -f compose.student.yaml up -d --no-deps --force-recreate --wait api 2>&1 | tail -3
+ Container devops-course-api-1 Started 
+ Container devops-course-api-1 Waiting 
+ Container devops-course-api-1 Healthy 
+$ docker compose -f compose.student.yaml ps api --format '{{.ID}} {{.Status}}'
+12e73e3a1d8e Up 4 seconds (healthy)
+$ curl -sS http://localhost:8080/api/requests
+{"requests": [{"id": 3, "kind": "software", "created": "2026-12-25T07:35:46.350392+00:00"}, {"id": 2, "kind": "battery", "created": "2026-12-25T07:34:40.526874+00:00"}, {"id": 1, "kind": "screen", "created": "2026-12-25T07:34:17.085442+00:00"}], "total": 3, "instance": "12e73e3a1d8e"}

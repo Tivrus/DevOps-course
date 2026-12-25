@@ -1,0 +1,15 @@
+$ git show 2f1d8fd --oneline -U0 -- tests/test_app.py | tail -6
+@@ -68 +68 @@ class AppTests(unittest.TestCase):
+-        self.assertEqual(status, 200)
++        self.assertEqual(status, 201)
+@@ -94 +94 @@ class AppTests(unittest.TestCase):
+-        self.assertEqual(status, 200)
++        self.assertEqual(status, 201)
+$ gh run view 51755023122 -R Tivrus/DevOps-course --json event,headSha,url,conclusion,jobs --jq '"event=\(.event) sha=\(.headSha) \(.conclusion)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=2f1d8fda2d58967a350d186fc7360317fc85be79 failure
+https://github.com/Tivrus/DevOps-course/actions/runs/51755023122
+  test: failure
+$ gh run view 51755023122 -R Tivrus/DevOps-course --log-failed | grep -E 'FAIL:|AssertionError|FAILED' | cut -f3 | cut -c30- | head -8
+FAIL: test_metrics (test_app.AppTests.test_metrics)
+AssertionError: 200 != 201
+FAILED (failures=1)
