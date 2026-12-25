@@ -1,0 +1,12 @@
+$ git show a2604e6 --oneline -U0 -- .github/workflows/student-ci.yml | tail -3
+@@ -30 +30 @@ jobs:
+-        run: docker build -f lab/MissingDockerfile -t devops-student:${{ github.sha }} lab
++        run: docker build -f lab/Dockerfile -t devops-student:${{ github.sha }} lab
+$ gh run view 51749063826 -R Tivrus/DevOps-course --json event,headSha,url,jobs --jq '"event=\(.event) sha=\(.headSha)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=a2604e63edd6b84b63ea8a807564c263476b22cd
+https://github.com/Tivrus/DevOps-course/actions/runs/51749063826
+  test: success
+  build: success
+$ gh run view 51749063826 -R Tivrus/DevOps-course --log | grep -E 'naming to|Build image.*Run docker build' | cut -f3 | cut -c30- | head -2
+5Z ##[group]Run docker build -f lab/Dockerfile -t devops-student:a2604e63edd6b84b63ea8a807564c263476b22cd lab
+#10 naming to docker.io/library/devops-student:a2604e63edd6b84b63ea8a807564c263476b22cd done

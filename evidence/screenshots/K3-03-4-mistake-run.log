@@ -1,0 +1,27 @@
+$ git show 94d9bd8 --oneline -U1 | tail -12
+--- a/tests/test_app.py
++++ b/tests/test_app.py
+@@ -67,3 +67,3 @@ class AppTests(unittest.TestCase):
+         status, body = self.request('/api/requests', {'kind':'screen','key':'test-create'})
+-        self.assertEqual(status, 200)
++        self.assertEqual(status, 201)
+         self.assertEqual(json.loads(body)['request']['kind'], 'screen')
+@@ -93,3 +93,3 @@ class AppTests(unittest.TestCase):
+         status, body = self.request('/metrics')
+-        self.assertEqual(status, 200)
++        self.assertEqual(status, 201)
+         self.assertIn(b'devops_http_requests_total{role="web",status="200"} 1', body)
+$ gh run view 43410041351 -R Tivrus/DevOps-course | sed -n 1,6p
+
+X kt3 Student CI · 43410041351
+Triggered via push about 1 minute ago
+
+JOBS
+X test in 6s (ID 131833873383)
+$ gh run view 43410041351 -R Tivrus/DevOps-course --log-failed | grep -E 'FAIL|line 94|assertEqual|AssertionError|FAILED' | cut -f3 | cut -c30-
+test_metrics (test_app.AppTests.test_metrics) ... FAIL
+FAIL: test_metrics (test_app.AppTests.test_metrics)
+  File "/home/runner/work/DevOps-course/DevOps-course/tests/test_app.py", line 94, in test_metrics
+    self.assertEqual(status, 201)
+AssertionError: 200 != 201
+FAILED (failures=1)

@@ -1,0 +1,40 @@
+$ git show HEAD --stat --oneline | head -3
+b359ade K3-03: temporarily expect 200 in test_create_request
+ tests/test_app.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ gh run view 43409835589 -R Tivrus/DevOps-course
+
+X kt3 Student CI · 43409835589
+Triggered via push less than a minute ago
+
+JOBS
+X test in 6s (ID 131833193524)
+  ✓ Set up job
+  ✓ Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+  ✓ Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+  ✓ Run python --version
+  X Run tests
+  - Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+  ✓ Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+test: .github#33
+
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+test: .github#1
+
+
+To see what failed, try: gh run view 43409835589 --log-failed
+View this run on GitHub: https://github.com/Tivrus/DevOps-course/actions/runs/43409835589
+$ gh run view 43409835589 -R Tivrus/DevOps-course --log-failed | grep -E 'FAIL|Traceback|File|assertEqual|AssertionError|Ran|FAILED|exit code' | cut -f3 | cut -c30-
+test_create_request (test_app.AppTests.test_create_request) ... FAIL
+FAIL: test_create_request (test_app.AppTests.test_create_request)
+Traceback (most recent call last):
+  File "/home/runner/work/DevOps-course/DevOps-course/tests/test_app.py", line 68, in test_create_request
+    self.assertEqual(status, 200)
+AssertionError: 201 != 200
+Ran 7 tests in 1.410s
+FAILED (failures=1)
+##[error]Process completed with exit code 1.

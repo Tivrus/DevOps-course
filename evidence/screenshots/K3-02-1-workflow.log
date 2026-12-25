@@ -1,0 +1,42 @@
+$ git log --oneline -3
+a9c4af5 K3-02: add Student CI workflow from template
+e53ae4f K3-01: CI/CD model and branch route
+ad23aa3 KT2: own Dockerfile, compose.student.yaml, registry and evidence
+$ cat .github/workflows/student-ci.yml
+name: Student CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - run: python --version
+      # K3-03: add the command which actually runs tests/test_app.py.
+  # K3-04: add a separate build job, needs: test, checkout and docker build.
+$ gh run view 43409372915 -R Tivrus/DevOps-course --json event,headBranch,headSha,conclusion,url --jq .
+{"conclusion":"success","event":"push","headBranch":"kt3","headSha":"a9c4af5548d47c6ac91db70be0779b137fe1a787","url":"https://github.com/Tivrus/DevOps-course/actions/runs/43409372915"}
+$ gh run view 43409372915 -R Tivrus/DevOps-course
+
+✓ kt3 Student CI · 43409372915
+Triggered via push less than a minute ago
+
+JOBS
+✓ test in 5s (ID 131831658503)
+
+ANNOTATIONS
+- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
+test: .github#1
+
+
+For more information about the job, try: gh run view --job=131831658503
+View this run on GitHub: https://github.com/Tivrus/DevOps-course/actions/runs/43409372915
