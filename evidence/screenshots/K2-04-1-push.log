@@ -1,0 +1,21 @@
+$ docker compose --profile registry up -d registry 2>&1 | tail -2
+ Container devops-course-registry-1 Starting 
+ Container devops-course-registry-1 Started 
+$ sleep 2; docker tag devops-student:v1 localhost:5000/workshop:v1
+$ docker push localhost:5000/workshop:v1
+The push refers to repository [localhost:5000/workshop]
+f565bd0f3fa6: Waiting
+28ba7009fa15: Waiting
+a3e87ca60ef5: Waiting
+9389f90fc4b5: Waiting
+5fddfb73d2cb: Waiting
+dd051e1b8c92: Waiting
+a2e654eaec5b: Waiting
+f565bd0f3fa6: Pushed
+28ba7009fa15: Pushed
+9389f90fc4b5: Pushed
+5fddfb73d2cb: Pushed
+a2e654eaec5b: Pushed
+a3e87ca60ef5: Pushed
+dd051e1b8c92: Pushed
+v1: digest: sha256:b27a7e221d21c2360ca2ec5cb63f5ae935507a10ca7993eec3401a53fcf5a872 size: 1830

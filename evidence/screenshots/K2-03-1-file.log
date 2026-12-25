@@ -1,0 +1,16 @@
+$ cp compose.yaml compose.student.yaml
+$ sed -i 's|image: devops-course:base|image: devops-student:v1|' compose.student.yaml
+$ diff compose.yaml compose.student.yaml
+3c3
+<     image: devops-course:base
+---
+>     image: devops-student:v1
+16c16
+<     image: devops-course:base
+---
+>     image: devops-student:v1
+$ docker compose stop
+ Container devops-course-web-1 Stopping 
+ Container devops-course-web-1 Stopped 
+ Container devops-course-api-1 Stopping 
+ Container devops-course-api-1 Stopped 

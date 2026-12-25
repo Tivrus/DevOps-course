@@ -1,0 +1,6 @@
+$ docker run --rm -d --name student-web -p 127.0.0.1:8081:8000 -e ROLE=web devops-student:v1
+535e90608d722ac6b980828ff4e32081bec793f40183862d0de40d548acb65cb
+$ sleep 2; docker ps --filter name=student-web --format '{{.Names}}  {{.Image}}  {{.Status}}  {{.Ports}}'
+student-web  devops-student:v1  Up 2 seconds  127.0.0.1:8081->8000/tcp
+$ curl -sS http://localhost:8081/health
+{"process": "running", "role": "web"}
