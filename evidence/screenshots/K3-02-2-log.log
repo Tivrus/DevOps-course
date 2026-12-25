@@ -1,7 +1,5 @@
-$ gh run view 43409372915 -R Tivrus/DevOps-course --log | grep -E 'Runner name|Machine name|Image: |Syncing repository|Checking out the ref|HEAD is now at|Successfully set up CPython|^test.Run python --version.*(Python 3|##\[group\]Run python)' | cut -c1-200
-test	Set up job	2026-11-13T10:28:59.2679632Z Image: ubuntu-26.04
-test	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-11-13T10:29:00.1130690Z Syncing repository: Tivrus/DevOps-course
-test	Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803	2026-11-13T10:29:00.7541309Z ##[group]Checking out the ref
-test	Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1	2026-11-13T10:29:01.0333326Z Successfully set up CPython (3.13.18)
-test	Run python --version	﻿2026-11-13T10:29:01.0496601Z ##[group]Run python --version
-test	Run python --version	2026-11-13T10:29:01.0756557Z Python 3.13.18
+$ gh run view 51754963558 -R Tivrus/DevOps-course --log | grep -E 'Image: |Syncing repository|Successfully set up CPython|Python 3\.1' | cut -f3 | cut -c30- | head -8
+Image: ubuntu-26.04
+Syncing repository: Tivrus/DevOps-course
+Successfully set up CPython (3.13.18)
+Python 3.13.18

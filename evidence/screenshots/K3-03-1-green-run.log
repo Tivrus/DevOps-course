@@ -1,42 +1,12 @@
-$ git show --stat --oneline HEAD | head -3
-4ad1669 K3-03: run unittest in Student CI
- .github/workflows/student-ci.yml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-$ git diff HEAD~1 -- .github/workflows/student-ci.yml
-diff --git a/.github/workflows/student-ci.yml b/.github/workflows/student-ci.yml
-index 804e69b..836e90e 100644
---- a/.github/workflows/student-ci.yml
-+++ b/.github/workflows/student-ci.yml
-@@ -16,5 +16,6 @@ jobs:
-         with:
-           python-version: '3.13'
+$ git diff d28be0c 262dd85 -- .github/workflows/student-ci.yml | tail -5
        - run: python --version
 -      # K3-03: add the command which actually runs tests/test_app.py.
 +      - name: Run tests
 +        run: python -m unittest discover -s tests -p test_app.py -v
    # K3-04: add a separate build job, needs: test, checkout and docker build.
-$ gh run view 43409648755 -R Tivrus/DevOps-course
-
-✓ kt3 Student CI · 43409648755
-Triggered via push about 1 minute ago
-
-JOBS
-✓ test in 9s (ID 131832570966)
-
-ANNOTATIONS
-- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
-test: .github#1
-
-
-For more information about the job, try: gh run view --job=131832570966
-View this run on GitHub: https://github.com/Tivrus/DevOps-course/actions/runs/43409648755
-$ gh run view 43409648755 -R Tivrus/DevOps-course --log | grep -E '\.\.\. ok|Ran [0-9]+ tests|OK$' | cut -f3 | cut -c30-
-test_banner (test_app.AppTests.test_banner) ... ok
-test_create_request (test_app.AppTests.test_create_request) ... ok
-test_failure_and_recovery (test_app.AppTests.test_failure_and_recovery) ... ok
-test_invalid_request (test_app.AppTests.test_invalid_request) ... ok
-test_metrics (test_app.AppTests.test_metrics) ... ok
-test_retry_does_not_duplicate (test_app.AppTests.test_retry_does_not_duplicate) ... ok
-test_unknown_path (test_app.AppTests.test_unknown_path) ... ok
-Ran 7 tests in 1.253s
-OK
+$ gh run view 51754987341 -R Tivrus/DevOps-course --json event,headSha,url,conclusion,jobs --jq '"event=\(.event) sha=\(.headSha) \(.conclusion)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=262dd859c0a544b7ae4e1aa2bfb94f1ae26d1db3 success
+https://github.com/Tivrus/DevOps-course/actions/runs/51754987341
+  test: success
+$ gh run view 51754987341 -R Tivrus/DevOps-course --log | grep -E 'Ran [0-9]+ tests|^OK' | cut -f3 | cut -c30- | head -8
+Ran 7 tests in 1.718s

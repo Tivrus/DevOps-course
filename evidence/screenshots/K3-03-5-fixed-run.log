@@ -1,36 +1,10 @@
-$ git log --oneline -5
-34a0d00 K3-03: restore test_metrics expectation (revert over-broad replace)
-94d9bd8 K3-03: restore expected 201 in test_create_request
-b359ade K3-03: temporarily expect 200 in test_create_request
-4ad1669 K3-03: run unittest in Student CI
-a9c4af5 K3-02: add Student CI workflow from template
-$ git diff upstream/main -- tests/ | wc -l
-0
-$ grep -n "assertEqual(status, 20" tests/test_app.py
-68:        self.assertEqual(status, 201)
-94:        self.assertEqual(status, 200)
-$ gh run view 43410172356 -R Tivrus/DevOps-course
-
-✓ kt3 Student CI · 43410172356
-Triggered via push less than a minute ago
-
-JOBS
-✓ test in 6s (ID 131834309606)
-
-ANNOTATIONS
-- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
-test: .github#1
-
-
-For more information about the job, try: gh run view --job=131834309606
-View this run on GitHub: https://github.com/Tivrus/DevOps-course/actions/runs/43410172356
-$ gh run view 43410172356 -R Tivrus/DevOps-course --log | grep -E '\.\.\. ok|Ran [0-9]+ tests|OK$' | cut -f3 | cut -c30-
-test_banner (test_app.AppTests.test_banner) ... ok
-test_create_request (test_app.AppTests.test_create_request) ... ok
-test_failure_and_recovery (test_app.AppTests.test_failure_and_recovery) ... ok
-test_invalid_request (test_app.AppTests.test_invalid_request) ... ok
-test_metrics (test_app.AppTests.test_metrics) ... ok
-test_retry_does_not_duplicate (test_app.AppTests.test_retry_does_not_duplicate) ... ok
-test_unknown_path (test_app.AppTests.test_unknown_path) ... ok
-Ran 7 tests in 1.664s
-OK
+$ git show 334d4ed --oneline -U0 -- tests/test_app.py | tail -3
+@@ -94 +94 @@ class AppTests(unittest.TestCase):
+-        self.assertEqual(status, 201)
++        self.assertEqual(status, 200)
+$ gh run view 51755046541 -R Tivrus/DevOps-course --json event,headSha,url,conclusion,jobs --jq '"event=\(.event) sha=\(.headSha) \(.conclusion)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=334d4ed2a0b9650385dd0a6965a8a44d6a41b3d1 success
+https://github.com/Tivrus/DevOps-course/actions/runs/51755046541
+  test: success
+$ gh run view 51755046541 -R Tivrus/DevOps-course --log | grep -E 'Ran [0-9]+ tests|^OK' | cut -f3 | cut -c30- | head -8
+Ran 7 tests in 0.989s

@@ -1,39 +1,12 @@
-$ git show HEAD --oneline -U0 | tail -4
-+++ b/tests/test_app.py
+$ git show 61f7173 --oneline -U0 -- tests/test_app.py | tail -3
 @@ -68 +68 @@ class AppTests(unittest.TestCase):
 -        self.assertEqual(status, 201)
 +        self.assertEqual(status, 200)
-$ gh run view 43410664631 -R Tivrus/DevOps-course
-
-X kt3 Student CI · 43410664631
-Triggered via push less than a minute ago
-
-JOBS
-X test in 8s (ID 131835970630)
-  ✓ Set up job
-  ✓ Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-  ✓ Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-  ✓ Run python --version
-  X Run tests
-  - Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-  ✓ Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-  ✓ Complete job
-- build (ID 131836045205)
-
-ANNOTATIONS
-X Process completed with exit code 1.
-test: .github#33
-
-- "The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748"
-test: .github#1
-
-
-To see what failed, try: gh run view 43410664631 --log-failed
-View this run on GitHub: https://github.com/Tivrus/DevOps-course/actions/runs/43410664631
-$ gh run view 43410664631 -R Tivrus/DevOps-course --json jobs --jq '.jobs[] | .name + ": " + .conclusion'
-test: failure
-build: skipped
-$ gh run view 43410664631 -R Tivrus/DevOps-course --log-failed | grep -E 'FAIL:|AssertionError|FAILED' | cut -f3 | cut -c30-
-FAIL: test_create_request (test_app.AppTests.test_create_request)
+$ gh run view 51755074297 -R Tivrus/DevOps-course --json event,headSha,url,conclusion,jobs --jq '"event=\(.event) sha=\(.headSha) \(.conclusion)\n\(.url)\n" + ([.jobs[]|"  \(.name): \(.conclusion)"]|join("\n"))'
+event=push sha=61f71738a550417de93b423d9612acb9c279f52e failure
+https://github.com/Tivrus/DevOps-course/actions/runs/51755074297
+  test: failure
+  build: skipped
+$ gh run view 51755074297 -R Tivrus/DevOps-course --log-failed | grep -E 'AssertionError|FAILED' | cut -f3 | cut -c30- | head -8
 AssertionError: 201 != 200
 FAILED (failures=1)
